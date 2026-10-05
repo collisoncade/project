@@ -1,7 +1,11 @@
+from Perceptron import Perceptron
 from PIL import Image
 import numpy as np
 import matplotlib.pyplot as plt
 import os
+
+def sigmoid(x):
+    return 1 / (1 + (np.e ** (-x)))
 
 def open_images() -> tuple[list[np.array]]:
     imgs_path = 'archive/brain_tumor_dataset/'
@@ -13,24 +17,41 @@ def open_images() -> tuple[list[np.array]]:
     
     for img in os.scandir(yes_path):
         yes_img = Image.open(img)
-        yes_imgs.append(np.asarray(yes_img).astype(np.uint32))
+        yes_img_array = np.asarray(yes_img).astype(np.uint32)
+        yes_img_array += np.array((1)).astype(np.uint32)
+        yes_imgs.append(yes_img_array)
         
     for img in os.scandir(no_path):
         no_img = Image.open(img)
-        no_imgs.append(np.asarray(no_img).astype(np.uint32))
+        no_img_array = np.asarray(no_img).astype(np.uint32)
+        no_img_array += np.array((-1)).astype(np.uint32)
+        no_imgs.append(no_img_array)
     
     return (yes_imgs, no_imgs)
 
 def extract_symmetry(img: np.array) -> np.array:
-    vertical_flipped_img = np.fliplr(img)
-    vertical_diff = vertical_flipped_img - img
-
-    # horizontal_flipped_img = np.flipud(img)
-    # horizontal_diff = horizontal_flipped_img - img   
+    img_shape = img.shape
+    M = img_shape[0]
+    N = img_shape[1]
+    M_half = int(M/2)
+    N_half = int(N/2)
     
-    # total_diff = np.average(vertical_diff - horizontal_diff)
-    total_diff = np.average(vertical_diff)
-    return total_diff
+    if M_half != M - M_half:
+        M -= 1
+        
+    if N_half != N - N_half:
+        N -= 1
+
+    left_half = img[:, :N_half]
+    left_half_mean = np.mean(left_half)
+    
+    right_half = img[:, N_half: N]
+    right_half_mean = np.mean(right_half)
+    
+    total_diff = np.abs(left_half_mean - right_half_mean)
+    total_diff_avg = np.average(total_diff)
+    
+    return total_diff_avg
 
 def extract_hotspot(img: np.array) -> np.average:
     img_shape = img.shape
@@ -46,21 +67,58 @@ def extract_hotspot(img: np.array) -> np.average:
     img_magnitude_avg = np.average(img_magnitude)
     return img_magnitude_avg
 
+def extract_similarity(img):
+    img_shape = img.shape
+    M = img_shape[0]
+    N = img_shape[1]
+    M_half = int(M/2)
+    N_half = int(N/2)
+    
+    if M_half != M - M_half:
+        M -= 1
+        
+    if N_half != N - N_half:
+        N -= 1
+
+    left_half = img[:, :N_half]
+    left_half_norm = left_half / np.linalg.norm(left_half)
+    
+    right_half = img[:, N_half: N]
+    right_half_norm = right_half / np.linalg.norm(right_half)
+    
+    total_diff = np.abs(left_half_norm - right_half_norm)
+    total_diff_avg = np.average(total_diff)
+    
+    return total_diff_avg
+
 def extract_features(yes_imgs, no_imgs):
+    x_1 = []
+    x_2 = []
+    
     for img in yes_imgs:
-        x = extract_symmetry(img)
-        y = extract_hotspot(img)
-        plt.plot(x, y, marker='+', color='red')
+        x_1.append(extract_symmetry(img))
+        x_2.append(extract_similarity(img))
         
     for img in no_imgs:
-        x = extract_symmetry(img)
-        y = extract_hotspot(img)
-        plt.plot(x, y, marker='o', color='blue')
+        x_1.append(extract_symmetry(img))
+        x_2.append(extract_similarity(img))
         
-    plt.show()
+    X = x_1 + x_2
+        
+    return X
         
 
 if __name__ == "__main__":
     yes_imgs, no_imgs = open_images()
-    extract_features(yes_imgs[:10], no_imgs[:10])
+    y = []
+    for img in yes_imgs:
+        y.append(1)
+    for img in no_imgs:
+        y.append(-1)    
+
+    X = yes_imgs + no_imgs
+    # X = extract_features(yes_imgs, no_imgs)
     
+    perceptron = Perceptron(500)
+    perceptron.fit(X, y)
+    perceptron.show_result(X, y)
