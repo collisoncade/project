@@ -9,25 +9,26 @@ def sigmoid(x):
 
 def open_images() -> tuple[list[np.array]]:
     imgs_path = 'archive/brain_tumor_dataset/'
-    yes_path = imgs_path + 'yes'
-    no_path = imgs_path + 'no'
+    yes_path = imgs_path + 'yes_shaped'
+    no_path = imgs_path + 'no_shaped'
     
     yes_imgs = []
     no_imgs = []
+    labels = []
     
     for img in os.scandir(yes_path):
         yes_img = Image.open(img)
         yes_img_array = np.asarray(yes_img).astype(np.uint32)
-        yes_img_array += np.array((1)).astype(np.uint32)
         yes_imgs.append(yes_img_array)
+        labels.append(1)
         
     for img in os.scandir(no_path):
         no_img = Image.open(img)
         no_img_array = np.asarray(no_img).astype(np.uint32)
-        no_img_array += np.array((-1)).astype(np.uint32)
         no_imgs.append(no_img_array)
+        labels.append(-1)
     
-    return (yes_imgs, no_imgs)
+    return yes_imgs, no_imgs, labels
 
 def extract_symmetry(img: np.array) -> np.array:
     img_shape = img.shape
@@ -91,34 +92,31 @@ def extract_similarity(img):
     
     return total_diff_avg
 
-def extract_features(yes_imgs, no_imgs):
+def extract_features(yes_imgs, no_imgs, plot=False):
     x_1 = []
     x_2 = []
     
     for img in yes_imgs:
         x_1.append(extract_symmetry(img))
         x_2.append(extract_similarity(img))
+        if plot: plt.plot(x_1[-1], x_2[-1], marker='+', color='red')
         
     for img in no_imgs:
         x_1.append(extract_symmetry(img))
         x_2.append(extract_similarity(img))
+        if plot: plt.plot(x_1[-1], x_2[-1], marker='*', color='blue')
         
-    X = x_1 + x_2
+    if plot: plt.show()
+        
+    X = np.array(x_1 + x_2).reshape((len(x_1), 2))
         
     return X
         
 
 if __name__ == "__main__":
-    yes_imgs, no_imgs = open_images()
-    y = []
-    for img in yes_imgs:
-        y.append(1)
-    for img in no_imgs:
-        y.append(-1)    
-
-    X = yes_imgs + no_imgs
-    # X = extract_features(yes_imgs, no_imgs)
+    yes_imgs, no_imgs, y = open_images()
+    X = extract_features(yes_imgs, no_imgs, plot=True)
     
-    perceptron = Perceptron(500)
-    perceptron.fit(X, y)
-    perceptron.show_result(X, y)
+    # perceptron = Perceptron(500)
+    # perceptron.fit(X, y)
+    # perceptron.show_result(X, y)
