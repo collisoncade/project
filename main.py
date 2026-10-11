@@ -189,16 +189,17 @@ if __name__ == "__main__":
         perceptron.fit(X_train, y_train)
         print(f'\taccuracy: {perceptron.accuracy(X, y)}')
         
-    # for c_i in [0.01, 2, 5, 7]:
-    #     for kernel_i in ['linear', 'poly', 'precomputed', 'rbf', 'sigmoid']:
-    #         svm = SVC(C=c_i, kernel=kernel_i)
-    #         svm.fit(X_train, y_train)
-    #         preds = svm.predict(X_test)
-    #         accurate_classifications = 0
-    #         for i in range(len(preds)):
-    #             accurate_classifications += \
-    #                 (y_test[i] == preds[i])
-    #         print(f'\t\tClassification accuracy: {(accurate_classifications / len(y_test)) * 100 :2f}%')
-    #         print(f'\t\tSupport Vectors Count: {len(svm.support_vectors_)}\n')
+    for c_i in [4, 7]:
+        print(f'c = {c_i}')
+        for kernel_i in ['poly', 'rbf']:
+            print(f'\tkernel = {kernel_i}')
+            svm = SVC(C=c_i, kernel=kernel_i)
+            svm.fit(X_train, y_train)
+            preds = svm.predict(X_test)
+            accurate_classifications = 0
+            for i in range(len(preds)):
+                accurate_classifications += (y_test[i] == preds[i])
+            print(f'\t\tClassification accuracy: {(accurate_classifications / len(y_test)) * 100 :2f}%')
+            print(f'\t\tSupport Vectors Count: {len(svm.support_vectors_)}\n')
     
     # perceptron.show_result(X, y)
