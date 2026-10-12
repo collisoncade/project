@@ -1,4 +1,6 @@
 from Perceptron import Perceptron
+from PerceptronBoosting import PerceptronBoosting
+from SVMBoosting import SVMBoosting
 from PIL import Image
 from sklearn.svm import SVC
 import numpy as np
@@ -10,7 +12,6 @@ def train_test_split(X, y, train_size=0.7):
     y_copy = np.copy(y)
     
     X_shape = X.shape
-    y_shape = y.shape
     
     idxs = [i for i in range(len(X_copy))]
     np.random.shuffle(idxs)
@@ -76,14 +77,14 @@ def open_images() -> tuple[list[np.array]]:
     
     return yes_imgs, no_imgs, labels
 
-def extract_symmetry(img: np.array) -> np.array:
+def extract_symmetry(img: np.array, threshold=125) -> np.array:
     img_shape = img.shape
     M = img_shape[0]
     N = img_shape[1]
     M_half = int(M/2)
     N_half = int(N/2)
     copy_img = img.copy()
-    BOOST_DISCOURAGE_THRESHOLD(copy_img, threshold=80, boost_set=255)
+    BOOST_DISCOURAGE_THRESHOLD(img, threshold=threshold, boost_set=255)
     
     if M_half != M - M_half: M -= 1
     if N_half != N - N_half: N -= 1
@@ -111,7 +112,7 @@ def extract_center_emphasis(img: np.array):
     
     return np.average(copy_img)
 
-def extract_max_min_square_diff(img: np.array):
+def extract_max_min_square_diff(img: np.array, threshold=125):
     img_shape = img.shape
     M = img_shape[0]
     N = img_shape[1]
@@ -119,7 +120,7 @@ def extract_max_min_square_diff(img: np.array):
     bottom_of_brain = M - 1
     left_of_brain = 0
     right_of_brain = N - 1
-    BOOST_DISCOURAGE_THRESHOLD(img, threshold=215, boost_set=255)
+    BOOST_DISCOURAGE_THRESHOLD(img, threshold=threshold, boost_set=255)
     while np.sum(img[top_of_brain, :]) == 0:
         top_of_brain += 1
     while np.sum(img[bottom_of_brain, :]) == 0:
@@ -144,26 +145,26 @@ def extract_max_min_square_diff(img: np.array):
     min_square = np.min([square_1, square_2, square_3, square_4, square_5, square_6])
     return max_square - min_square
 
-def extract_features(yes_imgs, no_imgs, plot=False):
+def extract_features(yes_imgs, no_imgs, plot=False, threshold1=125, threshold2=125):
     x_1 = []
     x_2 = []
     augmented = []
     
     print(f'Feature extracted: Symmetry')
-    print(f'Feature extracted: Center Emphasis')
+    print(f'Feature extracted: Max Square and Min Square Diference')
     
     for img in yes_imgs:
         img_contents = img[:-2].copy()
         img_contents = img_contents.reshape((img[-2], img[-1]))
-        x_1.append(extract_symmetry(img_contents))
-        x_2.append(extract_max_min_square_diff(img_contents))
+        x_1.append(extract_symmetry(img_contents, threshold=threshold1))
+        x_2.append(extract_max_min_square_diff(img_contents, threshold=threshold2))
         if plot: plt.plot(x_1[-1], x_2[-1], marker='+', color='red')
         
     for img in no_imgs:
         img_contents = img[:-2].copy()
         img_contents = img_contents.reshape((img[-2], img[-1]))
-        x_1.append(extract_symmetry(img_contents))
-        x_2.append(extract_max_min_square_diff(img_contents))
+        x_1.append(extract_symmetry(img_contents, threshold=threshold1))
+        x_2.append(extract_max_min_square_diff(img_contents, threshold=threshold2))
         if plot: plt.plot(x_1[-1], x_2[-1], marker='*', color='blue')
         
     for _ in x_1: augmented.append(1)
@@ -177,29 +178,41 @@ def extract_features(yes_imgs, no_imgs, plot=False):
 
 if __name__ == "__main__":
     yes_imgs, no_imgs, y = open_images()
-    
-    X = extract_features(yes_imgs, no_imgs)
     y = np.array(y)
-
-    X_train, X_test, y_train, y_test = train_test_split(X, y, train_size=0.8)
+    
+    for i in range(1,6):
+        for j in range(1, 6):
+            print(f'{(255/5) * i} | {(255/5) * j}')
+            X = extract_features(yes_imgs, no_imgs, threshold1=(255/5)*i, threshold2=(255/5)*j)
+            X_train, X_test, y_train, y_test = train_test_split(X, y, train_size=0.8)
             
-    for m in [50, 100, 250, 400, 500]:
-        print(f'PLA iteractions: {m}')
-        perceptron = Perceptron(m)
-        perceptron.fit(X_train, y_train)
-        print(f'\taccuracy: {perceptron.accuracy(X, y)}')
-        
-    for c_i in [4, 7]:
-        print(f'c = {c_i}')
-        for kernel_i in ['poly', 'rbf']:
-            print(f'\tkernel = {kernel_i}')
-            svm = SVC(C=c_i, kernel=kernel_i)
-            svm.fit(X_train, y_train)
-            preds = svm.predict(X_test)
-            accurate_classifications = 0
-            for i in range(len(preds)):
-                accurate_classifications += (y_test[i] == preds[i])
-            print(f'\t\tClassification accuracy: {(accurate_classifications / len(y_test)) * 100 :2f}%')
-            print(f'\t\tSupport Vectors Count: {len(svm.support_vectors_)}\n')
+            # for m in [5, 50, 100, 250, 400]:
+            #     print(f'PLA iteractions: {m}')
+            #     perceptron = Perceptron(m)
+            #     perceptron.fit(X_train, y_train)
+            #     print(f'\tPerceptron accuracy: {perceptron.accuracy(X, y)}')                  
+                
+            #     pb = PerceptronBoosting(k=10, max_iter=m)
+            #     pb.fit(X_train, y_train)
+            #     print(f'\tPerceptron Boosting: {np.mean(pb.predict(X_test) == y_test)}')
+                
+            for c_i in [4, 7, 11]:
+                print(f'c = {c_i}', end='')
+                # for kernel_i in ['poly', 'rbf', 'sigmoid']:
+                for kernel_i in ['rbf']:
+                    print(f' kernel = {kernel_i}', end='')
+                    svm = SVC(C=c_i, kernel=kernel_i)
+                    svm.fit(X_train, y_train)
+                    preds = svm.predict(X_test)
+                    accurate_classifications = 0
+                    for l in range(len(preds)):
+                        accurate_classifications += (y_test[l] == preds[l])
+                    
+                    # print(f' Classification accuracy: {(accurate_classifications / len(y_test)) * 100 :2f} [{len(svm.support_vectors_)}]%')
+                    # print(f'\t\tSupport Vectors Count: {len(svm.support_vectors_)}\n')
+                    
+                    svmb = SVMBoosting(k=10, c=c_i, kernel=kernel_i)
+                    svmb.fit(X_train, y_train)
+                    print(f'SVM Boosting: {np.mean(svmb.predict(X_test) == y_test)}')
     
     # perceptron.show_result(X, y)
