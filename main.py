@@ -6,6 +6,8 @@ from sklearn.svm import SVC
 import numpy as np
 import matplotlib.pyplot as plt
 import os
+import json
+import time
 
 def train_test_split(X, y, train_size=0.7):
     X_copy = np.copy(X)
@@ -74,6 +76,9 @@ def open_images() -> tuple[list[np.array]]:
         no_img_array = np.append(no_img_array, no_img_array_shape[1])
         no_imgs.append(no_img_array)
         labels.append(-1)
+        
+    print(f'{len(yes_imgs) = }')
+    print(f'{len(no_imgs) = }')
     
     return yes_imgs, no_imgs, labels
 
@@ -89,28 +94,16 @@ def extract_symmetry(img: np.array, threshold=125) -> np.array:
     if M_half != M - M_half: M -= 1
     if N_half != N - N_half: N -= 1
 
-    left_half = copy_img[:, :N_half]
-    left_half_sum = np.median(left_half) * np.average(left_half)
+    left_half = np.var(copy_img[:, :N_half])
+    # left_half_sum = np.median(left_half) * np.average(left_half)
     
-    right_half = copy_img[:, N_half: N]
-    right_half_sum = np.median(right_half) * np.average(right_half)
+    right_half = np.var(copy_img[:, N_half: N])
+    # right_half_sum = np.median(right_half) * np.average(right_half)
     
-    total_diff = np.abs(left_half_sum - right_half_sum)
+    total_diff = np.abs(left_half - right_half)
     total_diff_avg = total_diff
     
     return total_diff_avg
-
-def extract_center_emphasis(img: np.array):
-    img_shape = img.shape
-    rows = img_shape[0]
-    cols = img_shape[1]
-    qtr_rows = int(rows/4)
-    qtr_cols = int(cols/4)
-    
-    copy_img = img.copy()
-    copy_img = img[qtr_rows: 3 * qtr_rows, qtr_cols: 3 * qtr_cols]
-    
-    return np.average(copy_img)
 
 def extract_max_min_square_diff(img: np.array, threshold=125):
     img_shape = img.shape
@@ -150,9 +143,6 @@ def extract_features(yes_imgs, no_imgs, plot=False, threshold1=125, threshold2=1
     x_2 = []
     augmented = []
     
-    print(f'Feature extracted: Symmetry')
-    print(f'Feature extracted: Max Square and Min Square Diference')
-    
     for img in yes_imgs:
         img_contents = img[:-2].copy()
         img_contents = img_contents.reshape((img[-2], img[-1]))
@@ -180,39 +170,179 @@ if __name__ == "__main__":
     yes_imgs, no_imgs, y = open_images()
     y = np.array(y)
     
-    for i in range(1,6):
-        for j in range(1, 6):
-            print(f'{(255/5) * i} | {(255/5) * j}')
-            X = extract_features(yes_imgs, no_imgs, threshold1=(255/5)*i, threshold2=(255/5)*j)
-            X_train, X_test, y_train, y_test = train_test_split(X, y, train_size=0.8)
-            
-            # for m in [5, 50, 100, 250, 400]:
-            #     print(f'PLA iteractions: {m}')
-            #     perceptron = Perceptron(m)
-            #     perceptron.fit(X_train, y_train)
-            #     print(f'\tPerceptron accuracy: {perceptron.accuracy(X, y)}')                  
+    h = {}
+    
+    print(f'Feature extracted: Symmetry')
+    print(f'Feature extracted: Max Square and Min Square Diference')
+    
+    #===================#
+    # Linear Perceptron #
+    #===================#
+    
+    for iteration in range(1):
+        for i in range(5):
+            threshold1 = int(255/5) * i
+            if iteration == 1: h[threshold1] = {}
+            for j in range(5):
+                threshold2 = int(255/5) * j
+                if iteration == 1: h[threshold1][threshold2] = {}
+                print(f'{threshold1} | {threshold2}')
+                X = extract_features(yes_imgs, no_imgs, threshold1=threshold1, threshold2=threshold2)
+                X_train, X_test, y_train, y_test = train_test_split(X, y, train_size=0.8)
+                for m in [50, 100, 250, 400]:
+                    if iteration == 1: h[threshold1][threshold2][m] = {}
+                    perceptron = Perceptron(m)
+                    perceptron.fit(X_train, y_train)
+                    accuracy_score = perceptron.accuracy(X, y)
+                    print(accuracy_score)
+                    # h[threshold1][threshold2][m][iteration] = accuracy_score
+                        
+    # with open('perceptron_results.json', 'r') as json_file:
+    #     h = json.load(json_file)
+        
+    # for t1, v1 in h.items():
+    #     for t2, v2 in v1.items():
+    #         for m, iters in v2.items():
+    #             min_acc = 1
+    #             max_acc = 0
+    #             agg_acc = 0
+    #             for iter, acc_s in iters.items():
+    #                 agg_acc += acc_s
+    #                 if acc_s < min_acc: min_acc = acc_s
+    #                 if acc_s > max_acc: max_acc = acc_s
+    #             print(f'{t1} {t2} {m} | {min_acc} <-> {max_acc} ({agg_acc/int(iter)})')
                 
-            #     pb = PerceptronBoosting(k=10, max_iter=m)
-            #     pb.fit(X_train, y_train)
-            #     print(f'\tPerceptron Boosting: {np.mean(pb.predict(X_test) == y_test)}')
-                
-            for c_i in [4, 7, 11]:
-                print(f'c = {c_i}', end='')
-                # for kernel_i in ['poly', 'rbf', 'sigmoid']:
-                for kernel_i in ['rbf']:
-                    print(f' kernel = {kernel_i}', end='')
-                    svm = SVC(C=c_i, kernel=kernel_i)
-                    svm.fit(X_train, y_train)
-                    preds = svm.predict(X_test)
-                    accurate_classifications = 0
-                    for l in range(len(preds)):
-                        accurate_classifications += (y_test[l] == preds[l])
-                    
-                    # print(f' Classification accuracy: {(accurate_classifications / len(y_test)) * 100 :2f} [{len(svm.support_vectors_)}]%')
-                    # print(f'\t\tSupport Vectors Count: {len(svm.support_vectors_)}\n')
-                    
-                    svmb = SVMBoosting(k=10, c=c_i, kernel=kernel_i)
-                    svmb.fit(X_train, y_train)
-                    print(f'SVM Boosting: {np.mean(svmb.predict(X_test) == y_test)}')
+    #===========================#
+    # Linear Perceptron Boosting#
+    #===========================#
+    
+    # for iteration in range(1,6):
+    #     print(iteration, end='=')
+    #     for i in range(5):
+    #         threshold1 = int(255/5) * i
+    #         if iteration == 1: h[threshold1] = {}
+    #         for j in range(5):
+    #             threshold2 = int(255/5) * j
+    #             if iteration == 1: h[threshold1][threshold2] = {}
+    #             print(f'{threshold1} | {threshold2}')
+    #             X = extract_features(yes_imgs, no_imgs, threshold1=threshold1, threshold2=threshold2)
+    #             X_train, X_test, y_train, y_test = train_test_split(X, y, train_size=0.8)
+    #             for m in [5, 10, 20]:
+    #                 if iteration == 1: h[threshold1][threshold2][m] = {}
+    #                 for k in [50, 100]:
+    #                     if iteration == 1: h[threshold1][threshold2][m][k] = {}
+    #                     pb = PerceptronBoosting(k=k, max_iter=m)
+    #                     pb.fit(X_train, y_train)
+    #                     accuracy_score = np.mean(pb.predict(X_test) == y_test)
+    #                     h[threshold1][threshold2][m][k][iteration] = accuracy_score  
+    
+                            
+    # with open('perceptron_boosting_results.json', 'w') as json_file:
+    #     json_file.write(json.dumps(h, indent=4))
+
+    # for iteration in range(1,6):
+    #     print(iteration)
+    #     for i in range(5):
+    #         threshold1 = int(255/5) * i
+    #         if iteration == 1: h[threshold1] = {}
+    #         for j in range(5):
+    #             threshold2 = int(255/5) * j
+    #             if iteration == 1: h[threshold1][threshold2] = {}
+    #             print(f'{threshold1} | {threshold2}')
+    #             X = extract_features(yes_imgs, no_imgs, threshold1=threshold1, threshold2=threshold2)
+    #             X_train, X_test, y_train, y_test = train_test_split(X, y, train_size=0.8)
+    #             for c_i in [4, 7, 11]:
+    #                 if iteration == 1: h[threshold1][threshold2][c_i] = {}
+    #                 for kernel_i in ['poly', 'rbf']:
+    #                     if iteration == 1: h[threshold1][threshold2][c_i][kernel_i] = {}
+    #                     svm = SVC(C=c_i, kernel=kernel_i)
+    #                     svm.fit(X_train, y_train)
+    #                     accuracy_score = np.mean(svm.predict(X_test) == y_test)
+    #                     h[threshold1][threshold2][c_i][kernel_i][iteration] = accuracy_score
+                            
+    # with open('SVM_results.json.json', 'w') as json_file:
+    #     json_file.write(json.dumps(h, indent=4))
+                        
+    # for k1, v1 in h.items():
+    #     for k2, v2 in v1.items():
+    #         for k3, v3 in v2.items():
+    #             for k4, v4 in v3.items():
+    #                 print(f'{k1} {k2} {k3} {k4}: {v4}')
+
+    # for iteration in range(1,6):
+    #     for i in range(5):
+    #         threshold1 = int(255/5) * i
+    #         if iteration == 1: h[threshold1] = {}
+    #         for j in range(5):
+    #             threshold2 = int(255/5) * j
+    #             if iteration == 1: h[threshold1][threshold2] = {}
+    #             print(f'{threshold1} | {threshold2}')
+    #             X = extract_features(yes_imgs, no_imgs, threshold1=threshold1, threshold2=threshold2)
+    #             X_train, X_test, y_train, y_test = train_test_split(X, y, train_size=0.8)
+    #             for c_i in [100]:
+    #                 if iteration == 1: h[threshold1][threshold2][c_i] = {}
+    #                 for kernel_i in ['poly']:
+    #                     if iteration == 1: h[threshold1][threshold2][c_i][kernel_i] = {}
+    #                     for k in [100]:
+    #                         if iteration == 1: h[threshold1][threshold2][c_i][kernel_i][k] = {}
+    #                         svmb = SVMBoosting(k=k, c=c_i, kernel=kernel_i, degree=7)
+    #                         svmb.fit(X_train, y_train)
+    #                         h[threshold1][threshold2][c_i][kernel_i][k][iteration] = np.mean(svmb.predict(X_test) == y_test)
+                            
+    # with open('SVM_boosting_results.json', 'w') as json_file:
+    #     json_file.write(json.dumps(h, indent=4))
+    
+    # with open('SVM_results.json', 'r') as json_file:
+    #     h = json.load(json_file)
+        
+    # for t1, v1 in h.items():
+    #     for t2, v2 in v1.items():
+    #         for c, v3 in v2.items():
+    #             for kernel, test in v3.items():
+    #                 if kernel == 'poly':
+    #                     for i, acc_s in test.items():
+    #                         print(acc_s)
+    
+    # X = extract_features(yes_imgs, no_imgs, threshold1=102, threshold2=102)
+    # X_train, X_test, y_train, y_test = train_test_split(X, y, train_size=0.8)
+    # svmb = SVMBoosting(c=4, k=5, kernel='rbf')
+    # accuracy = 0
+    # counter = 0
+    # while accuracy < 0.94 and counter < 3:
+    #     svmb.fit(X_train, y_train)
+    #     accuracy = np.mean(svmb.predict(X_test) == y_test)
+    #     counter += 1
+    # print(accuracy)
+    
+    # X = extract_features(yes_imgs, no_imgs, threshold1=255, threshold2=204)
+    # X_train, X_test, y_train, y_test = train_test_split(X, y, train_size=0.8)
+    # svmb1 = SVMBoosting(c=4, k=50, kernel='rbf')
+    # accuracy = 0
+    # counter = 0
+    # while accuracy < 0.94 and counter < 3:
+    #     svmb.fit(X_train, y_train)
+    #     accuracy = np.mean(svmb.predict(X_test) == y_test)
+    #     counter += 1
+    # print(accuracy)
+    
+    # X_train, X_test, y_train, y_test = train_test_split(X, y, train_size=0.8)
+    # svmb1 = SVMBoosting(c=7, k=25, kernel='rbf')
+    # accuracy = 0
+    # counter = 0
+    # while accuracy < 0.94 and counter < 3:
+    #     svmb.fit(X_train, y_train)
+    #     accuracy = np.mean(svmb.predict(X_test) == y_test)
+    #     counter += 1
+    # print(accuracy)
+    
+    # X_train, X_test, y_train, y_test = train_test_split(X, y, train_size=0.8)
+    # svmb1 = SVMBoosting(c=7, k=50, kernel='rbf')
+    # accuracy = 0
+    # counter = 0
+    # while accuracy < 0.94 and counter < 3:
+    #     svmb.fit(X_train, y_train)
+    #     accuracy = np.mean(svmb.predict(X_test) == y_test)
+    #     counter += 1
+    # print(accuracy)
     
     # perceptron.show_result(X, y)

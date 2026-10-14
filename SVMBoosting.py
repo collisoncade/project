@@ -2,12 +2,13 @@ from sklearn.svm import SVC
 import numpy as np
 
 class SVMBoosting:
-    def __init__(self, k=10, c=5, kernel='linear'):
+    def __init__(self, k=10, c=5, kernel='linear', degree=3):
         self.k = k
         self.c = c
         self.kernel = kernel
         self.classifiers = np.array([])
         self.classifier_contributions = np.array([])
+        self.degree = degree
     
     def fit(self, X, y):
         X_shape = X.shape
@@ -26,7 +27,7 @@ class SVMBoosting:
         
         i = 0
         while i < self.k:
-            h_i = SVC(C=self.c, kernel=self.kernel)
+            h_i = SVC(C=self.c, kernel=self.kernel, degree=self.degree)
             h_i.fit(X_random, y_random)
             e_t = 0
             for j in range(n):

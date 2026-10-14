@@ -1,5 +1,6 @@
 from Perceptron import Perceptron
 import numpy as np
+import time
 
 class PerceptronBoosting:
     def __init__(self, max_iter=5, k=10):
@@ -9,39 +10,39 @@ class PerceptronBoosting:
         self.classifier_contributions = np.array([])
     
     def fit(self, X, y):
-        X_shape = X.shape
-        n = X_shape[0]
-        X_cols = X_shape[1]
-        X_random = np.array([])
-        y_random = np.array([])
-        for i in range(n):
-            rand_idx = np.random.randint(0, n)
-            X_random = np.append(X_random, X[rand_idx])
-            y_random = np.append(y_random, y[rand_idx])
-        X_random = X_random.reshape((n, X_cols))
-        y_random = y_random.T
-        
-        w = np.zeros(n) + (1/n)
+        n = len(X)
+        w = np.ones(n) / n
         
         i = 0
         while i < self.k:
+            random_idxs = np.random.choice(n, size=n, p=w)
             h_i = Perceptron(self.max_iter)
-            h_i.fit(X_random, y_random)
+            h_i.fit(X[random_idxs], y[random_idxs])
+            
             e_t = 0
-            for j in range(n):
-                if y_random[j] != h_i.predict(X_random[j]):
-                    e_t += w[j]
+            preds = np.array([h_i.predict(X[p]) for p in range(n)])
+            misses = preds != y
+            e_t = np.sum(w[misses])
+                    
+            if e_t >= 0.5: continue
+            if e_t == 0:
+                self.classifiers.append(h_i)
+                self.classifier_contributions.append(1)
+                break
+                    
             B_t = np.log((1 - e_t) / e_t)
-            w = w * (np.e ** B_t)
+                
+            w[misses] *= np.exp(B_t)
+            w /= np.sum(w)
+            
             self.classifiers = np.append(self.classifiers, h_i)
             self.classifier_contributions = np.append(self.classifier_contributions, B_t)
             i += 1
             
     def predict(self, X):
-        predictions = np.array([])
-        for i in range(len(X)):
-            S = 0
-            for j in range(self.k):
-                S += self.classifier_contributions[j] * self.classifiers[j].predict(X[i])
-            predictions = np.append(predictions, np.sign(S))
+        S = np.zeros(len(X))
+        for B, h_i in zip(self.classifier_contributions, self.classifiers):
+            S += B * np.array([h_i.predict(x) for x in X])
+        predictions = np.sign(S)
+        predictions[predictions == 0] = 1
         return predictions
