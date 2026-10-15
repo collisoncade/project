@@ -95,10 +95,8 @@ def extract_symmetry(img: np.array, threshold=125) -> np.array:
     if N_half != N - N_half: N -= 1
 
     left_half = np.var(copy_img[:, :N_half])
-    # left_half_sum = np.median(left_half) * np.average(left_half)
     
     right_half = np.var(copy_img[:, N_half: N])
-    # right_half_sum = np.median(right_half) * np.average(right_half)
     
     total_diff = np.abs(left_half - right_half)
     total_diff_avg = total_diff
@@ -175,42 +173,77 @@ if __name__ == "__main__":
     print(f'Feature extracted: Symmetry')
     print(f'Feature extracted: Max Square and Min Square Diference')
     
+    X = extract_features(yes_imgs, no_imgs, threshold1=0, threshold2=51)
+    X_train, X_test, y_train, y_test = train_test_split(X, y, train_size=0.8)
+    for m in range(1, 6):
+        train_accs = np.array([])
+        accs = np.array([])
+        for _ in range(20):
+            perceptron = Perceptron(250)
+            perceptron.fit(X_train, y_train)
+            train_accs = np.append(np.mean(perceptron.predict(X_train) == y_train), train_accs)
+            accs = np.append(np.mean(perceptron.predict(X_test) == y_test), accs)
+        print(f'{250}: train[{np.median(train_accs)}] test[{np.median(accs)}]')
+    
     #===================#
     # Linear Perceptron #
     #===================#
     
-    for iteration in range(1):
-        for i in range(5):
-            threshold1 = int(255/5) * i
-            if iteration == 1: h[threshold1] = {}
-            for j in range(5):
-                threshold2 = int(255/5) * j
-                if iteration == 1: h[threshold1][threshold2] = {}
-                print(f'{threshold1} | {threshold2}')
-                X = extract_features(yes_imgs, no_imgs, threshold1=threshold1, threshold2=threshold2)
-                X_train, X_test, y_train, y_test = train_test_split(X, y, train_size=0.8)
-                for m in [50, 100, 250, 400]:
-                    if iteration == 1: h[threshold1][threshold2][m] = {}
-                    perceptron = Perceptron(m)
-                    perceptron.fit(X_train, y_train)
-                    accuracy_score = perceptron.accuracy(X, y)
-                    print(accuracy_score)
-                    # h[threshold1][threshold2][m][iteration] = accuracy_score
+    # for iteration in range(1,6):
+    #     for i in range(5):
+    #         threshold1 = int(255/5) * i
+    #         if iteration == 1: h[threshold1] = {}
+    #         for j in range(5):
+    #             threshold2 = int(255/5) * j
+    #             if iteration == 1: h[threshold1][threshold2] = {}
+    #             print(f'{threshold1} | {threshold2}')
+    #             X = extract_features(yes_imgs, no_imgs, threshold1=threshold1, threshold2=threshold2)
+    #             X_train, X_test, y_train, y_test = train_test_split(X, y, train_size=0.8)
+    #             for m in [50, 100, 250, 400]:
+    #                 if iteration == 1: h[threshold1][threshold2][m] = {}
+    #                 perceptron = Perceptron(m)
+    #                 perceptron.fit(X_train, y_train)
+    #                 accuracy_score = perceptron.accuracy(X, y)
+    #                 h[threshold1][threshold2][m][iteration] = accuracy_score
+                        
+    # with open('perceptron_results.json', 'w') as json_file:
+    #     json_file.write(json.dumps(h, indent=4))
                         
     # with open('perceptron_results.json', 'r') as json_file:
     #     h = json.load(json_file)
         
     # for t1, v1 in h.items():
+    #     t1_agg = np.array([])
+    #     t1_min = 1
+    #     t1_max = 0
     #     for t2, v2 in v1.items():
+    #         t2_agg = np.array([])
+    #         t2_min = 1
+    #         t2_max = 0
     #         for m, iters in v2.items():
-    #             min_acc = 1
-    #             max_acc = 0
-    #             agg_acc = 0
+    #             m_agg = np.array([])
+    #             m_min = 1
+    #             m_max = 0
     #             for iter, acc_s in iters.items():
-    #                 agg_acc += acc_s
-    #                 if acc_s < min_acc: min_acc = acc_s
-    #                 if acc_s > max_acc: max_acc = acc_s
-    #             print(f'{t1} {t2} {m} | {min_acc} <-> {max_acc} ({agg_acc/int(iter)})')
+    #                 iter_agg = np.array([])
+    #                 iter_min = 1
+    #                 iter_max = 0
+    #                 t1_agg = np.append(t1_agg, acc_s)
+    #                 t2_agg = np.append(t2_agg, acc_s)
+    #                 m_agg = np.append(m_agg, acc_s)
+    #                 iter_agg = np.append(iter_agg, acc_s)
+    #                 if (acc_s < t1_min): t1_min = acc_s
+    #                 if (acc_s > t1_max): t1_max = acc_s
+    #                 if (acc_s < t2_min): t2_min = acc_s
+    #                 if (acc_s > t2_max): t2_max = acc_s
+    #                 if (acc_s < m_min): m_min = acc_s
+    #                 if (acc_s > m_max): m_max = acc_s
+    #                 if (acc_s < iter_min): iter_min = acc_s
+    #                 if (acc_s > iter_max): iter_max = acc_s
+    #             print(f'    [m = {m}] avg: {np.median(m_agg)} | min: {m_min} | max {m_max}')
+    #         print(f'  [t2 = {t2}] avg: {np.median(t2_agg)} | min: {t2_min} | max {t2_max}')
+    #     print(f'[t1 = {t1}] avg: {np.median(t1_agg)} | min: {t1_min} | max {t1_max}')
+        
                 
     #===========================#
     # Linear Perceptron Boosting#
@@ -227,7 +260,7 @@ if __name__ == "__main__":
     #             print(f'{threshold1} | {threshold2}')
     #             X = extract_features(yes_imgs, no_imgs, threshold1=threshold1, threshold2=threshold2)
     #             X_train, X_test, y_train, y_test = train_test_split(X, y, train_size=0.8)
-    #             for m in [5, 10, 20]:
+    #             for m in [50, 100, 250, 400]:
     #                 if iteration == 1: h[threshold1][threshold2][m] = {}
     #                 for k in [50, 100]:
     #                     if iteration == 1: h[threshold1][threshold2][m][k] = {}
@@ -255,7 +288,7 @@ if __name__ == "__main__":
     #                 if iteration == 1: h[threshold1][threshold2][c_i] = {}
     #                 for kernel_i in ['poly', 'rbf']:
     #                     if iteration == 1: h[threshold1][threshold2][c_i][kernel_i] = {}
-    #                     svm = SVC(C=c_i, kernel=kernel_i)
+    #                     svm = SVC(C=c_i, kernel=kernel_i, degree=5)
     #                     svm.fit(X_train, y_train)
     #                     accuracy_score = np.mean(svm.predict(X_test) == y_test)
     #                     h[threshold1][threshold2][c_i][kernel_i][iteration] = accuracy_score
@@ -285,7 +318,7 @@ if __name__ == "__main__":
     #                     if iteration == 1: h[threshold1][threshold2][c_i][kernel_i] = {}
     #                     for k in [100]:
     #                         if iteration == 1: h[threshold1][threshold2][c_i][kernel_i][k] = {}
-    #                         svmb = SVMBoosting(k=k, c=c_i, kernel=kernel_i, degree=7)
+    #                         svmb = SVMBoosting(k=k, c=c_i, kernel=kernel_i, degree=10)
     #                         svmb.fit(X_train, y_train)
     #                         h[threshold1][threshold2][c_i][kernel_i][k][iteration] = np.mean(svmb.predict(X_test) == y_test)
                             
