@@ -1,4 +1,7 @@
 .proj_env
-proj_env
+proj_env/
 __pycache__/
 *.pyc
+archive/
+brain_tumor_dataset/
+MRIDataset/
