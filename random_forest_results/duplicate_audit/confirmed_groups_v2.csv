@@ -1,0 +1,37 @@
+similarity_group,label,split,size,members
+c6382f3a180e7ff9ca6678b2cbb517fd60bed2781f66d72a47747143b1d1599c,-1,train,5,archive/brain_tumor_dataset/no_shaped/38 no.jpg | archive/brain_tumor_dataset/no_shaped/8 no.jpg | archive/brain_tumor_dataset/no_shaped/N3.jpg | archive/brain_tumor_dataset/no_shaped/No22.jpg | archive/brain_tumor_dataset/no_shaped/no 4.jpg
+3d7debc8d3b528dd2114de4d3e6413ab4610b6d81491325f1f9bc772b8660d01,-1,train,4,archive/brain_tumor_dataset/no_shaped/1 no.jpeg | archive/brain_tumor_dataset/no_shaped/49 no.jpg | archive/brain_tumor_dataset/no_shaped/no 1.jpg | archive/brain_tumor_dataset/no_shaped/no 94.jpg
+74c42c74e96ee900aecd102746c2ee63fe0e13d7ab8183120a02e88b9b43f8a1,-1,train,3,archive/brain_tumor_dataset/no_shaped/13 no.jpg | archive/brain_tumor_dataset/no_shaped/42 no.jpg | archive/brain_tumor_dataset/no_shaped/no 8.jpg
+c32c91690b639feadba612d49174cb8861a2b416af3b53cb22a75fb1d2ad6d2e,-1,test,3,archive/brain_tumor_dataset/no_shaped/39 no.jpg | archive/brain_tumor_dataset/no_shaped/No11.jpg | archive/brain_tumor_dataset/no_shaped/no 7.jpeg
+d15da5e0c57aa92979d7d2e04affd7eec9f30c553e9b2845142260c1c305fbb7,1,test,3,archive/brain_tumor_dataset/yes_shaped/Y15.jpg | archive/brain_tumor_dataset/yes_shaped/Y181.jpg | archive/brain_tumor_dataset/yes_shaped/Y34.jpg
+225879700d741c768a6bc810289699181cb610c799985e7b17971e8c3ac0f1aa,1,train,3,archive/brain_tumor_dataset/yes_shaped/Y155.JPG | archive/brain_tumor_dataset/yes_shaped/Y55.jpg | archive/brain_tumor_dataset/yes_shaped/Y74.jpg
+124a75e28992f7d8a93dfbc20d347248ae367eede4a978a243bc56b6bb1bed90,1,train,3,archive/brain_tumor_dataset/yes_shaped/Y161.JPG | archive/brain_tumor_dataset/yes_shaped/Y61.jpg | archive/brain_tumor_dataset/yes_shaped/Y71.JPG
+a250e084fd96ac0244131a2b6e9276ca3d4e5e038df99d29a019ed30817b7df1,1,validation,3,archive/brain_tumor_dataset/yes_shaped/Y25.jpg | archive/brain_tumor_dataset/yes_shaped/Y69.jpg | archive/brain_tumor_dataset/yes_shaped/Y76.jpg
+af250c892ca5175ac1341d073e749e18fd0620c49b19d7d530ace95dad378655,-1,test,2,archive/brain_tumor_dataset/no_shaped/10 no.jpg | archive/brain_tumor_dataset/no_shaped/9 no.jpg
+a98ba308deaf339e45cf77325a21981dfe1414d733651383e9748d1638a8354d,-1,train,2,archive/brain_tumor_dataset/no_shaped/12 no.jpg | archive/brain_tumor_dataset/no_shaped/no 90.jpg
+81f52ceff688a2d92385652c3669f0f7eecec67d20d59fa322a4c27bc71e59a8,-1,train,2,archive/brain_tumor_dataset/no_shaped/17 no.jpg | archive/brain_tumor_dataset/no_shaped/27 no.jpg
+3bc21020ff169e7e74ef7f57356ab86825c789b8f645c4029a29da73cbbdd605,-1,train,2,archive/brain_tumor_dataset/no_shaped/2 no.jpeg | archive/brain_tumor_dataset/no_shaped/47 no.jpg
+fec96f4826f9d7ccb2baef7cb1c2c4cf5dc73f3f3f62b2c8a1db54b9a7110397,-1,train,2,archive/brain_tumor_dataset/no_shaped/4 no.jpg | archive/brain_tumor_dataset/no_shaped/N5.jpg
+f076ef65a95645aa7cc9ca51ff04695649bc1484782d19bbe3c50a0d6681e3df,-1,train,2,archive/brain_tumor_dataset/no_shaped/40 no.jpg | archive/brain_tumor_dataset/no_shaped/41 no.jpg
+76f72363560a7d872ed55a0b7618864bdda613424833789174debec03af6c501,-1,validation,2,archive/brain_tumor_dataset/no_shaped/50 no.jpg | archive/brain_tumor_dataset/no_shaped/7 no.jpg
+ae2cf88cfe67525226d1eb0d1846f2bd3c3efc6e89b38a581e143a011277b676,-1,train,2,archive/brain_tumor_dataset/no_shaped/N16.jpg | archive/brain_tumor_dataset/no_shaped/N17.jpg
+5ce6f3afe1785928d8bbe64450e8cde033addcef13c55bd5da66e7d3151d61a0,-1,test,2,archive/brain_tumor_dataset/no_shaped/No15.jpg | archive/brain_tumor_dataset/no_shaped/No17.jpg
+04f73033880ed81c292b0fe8e22624ca5675db57635f3af4fe122b6cabe12b96,-1,validation,2,archive/brain_tumor_dataset/no_shaped/no 100.jpg | archive/brain_tumor_dataset/no_shaped/no 5.jpeg
+b498fbbf36b32d034d83e3af8d59c3459dbb1cf22b674a5dfe9c7c7c3515a4fb,-1,train,2,archive/brain_tumor_dataset/no_shaped/no 923.jpg | archive/brain_tumor_dataset/no_shaped/no.jpg
+f30dc95edda39fcdab89ced7b149cabf23bfe52d6befee39eb9648aa0a905300,1,train,2,archive/brain_tumor_dataset/yes_shaped/Y10.jpg | archive/brain_tumor_dataset/yes_shaped/Y37.jpg
+4d888c9e6019369aae07f4b0acc182abace743948c117300d5658fa1fd1d3625,1,test,2,archive/brain_tumor_dataset/yes_shaped/Y105.jpg | archive/brain_tumor_dataset/yes_shaped/Y153.jpg
+9136b269548af9000e8c2d4a4556a13a9d10dcaaaaa2b1681899540b06aca33b,1,train,2,archive/brain_tumor_dataset/yes_shaped/Y107.jpg | archive/brain_tumor_dataset/yes_shaped/Y33.jpg
+b074a7e317e60592c54951734cbf27b7f1e8a19c115c20cb0748cf48bf49551e,1,test,2,archive/brain_tumor_dataset/yes_shaped/Y108.jpg | archive/brain_tumor_dataset/yes_shaped/Y162.jpg
+771b9c690d11b694f7ab64c988a78949517d0150c1031093d304c21d8989f7d8,1,train,2,archive/brain_tumor_dataset/yes_shaped/Y112.JPG | archive/brain_tumor_dataset/yes_shaped/Y146.JPG
+48001f2e7d6ae7f1a55364753c822e330639db696e4da0940ffd64dea40f5db1,1,validation,2,archive/brain_tumor_dataset/yes_shaped/Y13.jpg | archive/brain_tumor_dataset/yes_shaped/Y169.jpg
+aafb3873d6d7f5a889e41598e5e75de1af12d51d5eaaf56a27686711e256c1ca,1,test,2,archive/brain_tumor_dataset/yes_shaped/Y14.jpg | archive/brain_tumor_dataset/yes_shaped/Y17.jpg
+9a463ce585ba41ab163586d23997cc28350deae4e23eee81b25d4838545e0967,1,test,2,archive/brain_tumor_dataset/yes_shaped/Y154.jpg | archive/brain_tumor_dataset/yes_shaped/Y79.jpg
+b251e1db037cfc3bd868ca5e9d5b60776b3370bb08b280b3192525c6ad0fc460,1,train,2,archive/brain_tumor_dataset/yes_shaped/Y156.JPG | archive/brain_tumor_dataset/yes_shaped/Y60.jpg
+c614aa975a45c3090d3edeb6a19d8625b7aa27dc51468e6fae6adb3613d77d88,1,train,2,archive/brain_tumor_dataset/yes_shaped/Y160.JPG | archive/brain_tumor_dataset/yes_shaped/Y50.JPG
+5db06c61d9ff05ef80cb1960c15667aa181c429356ddf35855484840b5333a85,1,train,2,archive/brain_tumor_dataset/yes_shaped/Y163.JPG | archive/brain_tumor_dataset/yes_shaped/Y49.JPG
+4d655511076950878f4d9d325d21eda587483ef164b738aa90184c5593bae646,1,train,2,archive/brain_tumor_dataset/yes_shaped/Y20.jpg | archive/brain_tumor_dataset/yes_shaped/Y92.png
+9cf2dd945fbbbae2bfaa1b19a76edccffec20de009d128575478163b89691b4e,1,train,2,archive/brain_tumor_dataset/yes_shaped/Y21.jpg | archive/brain_tumor_dataset/yes_shaped/Y91.jpg
+d58157f4b2accda4d95d754b732e20dcd04237a185a9a9958d1c90b68361ec34,1,validation,2,archive/brain_tumor_dataset/yes_shaped/Y31.jpg | archive/brain_tumor_dataset/yes_shaped/Y62.jpg
+482a03d3023a1e7928aa51346c63b90e692e9b3003c64739aedc6ecd2d617953,1,train,2,archive/brain_tumor_dataset/yes_shaped/Y35.jpg | archive/brain_tumor_dataset/yes_shaped/Y8.jpg
+2f1d3a1424fe8d76c337e865d3bf32c3f6e673934ed110eb595898a8dd7ccbc7,1,train,2,archive/brain_tumor_dataset/yes_shaped/Y36.JPG | archive/brain_tumor_dataset/yes_shaped/Y65.JPG
+591dd0bf02993799d09008b36772034e048879642e6296775c9b40c06c52e6e0,1,train,2,archive/brain_tumor_dataset/yes_shaped/Y52.jpg | archive/brain_tumor_dataset/yes_shaped/Y6.jpg
