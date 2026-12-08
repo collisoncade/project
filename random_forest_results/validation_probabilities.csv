@@ -1,0 +1,38 @@
+path,label,prob_tumor
+archive/brain_tumor_dataset/no_shaped/23 no.jpg,-1,0.88
+archive/brain_tumor_dataset/no_shaped/31 no.jpg,-1,0.76
+archive/brain_tumor_dataset/no_shaped/43 no.jpg,-1,0.1
+archive/brain_tumor_dataset/no_shaped/50 no.jpg,-1,0.72
+archive/brain_tumor_dataset/no_shaped/7 no.jpg,-1,0.9
+archive/brain_tumor_dataset/no_shaped/No13.jpg,-1,0.44
+archive/brain_tumor_dataset/no_shaped/No16.jpg,-1,0.66
+archive/brain_tumor_dataset/no_shaped/no 100.jpg,-1,0.3
+archive/brain_tumor_dataset/no_shaped/no 2.jpg,-1,0.0
+archive/brain_tumor_dataset/no_shaped/no 5.jpeg,-1,0.24
+archive/brain_tumor_dataset/no_shaped/no 95.jpg,-1,0.88
+archive/brain_tumor_dataset/no_shaped/no 97.jpg,-1,0.44
+archive/brain_tumor_dataset/no_shaped/no 99.jpg,-1,0.64
+archive/brain_tumor_dataset/yes_shaped/Y1.jpg,1,0.76
+archive/brain_tumor_dataset/yes_shaped/Y102.jpg,1,0.9
+archive/brain_tumor_dataset/yes_shaped/Y106.jpg,1,0.7
+archive/brain_tumor_dataset/yes_shaped/Y109.JPG,1,0.78
+archive/brain_tumor_dataset/yes_shaped/Y112.JPG,1,0.68
+archive/brain_tumor_dataset/yes_shaped/Y13.jpg,1,0.88
+archive/brain_tumor_dataset/yes_shaped/Y158.JPG,1,0.52
+archive/brain_tumor_dataset/yes_shaped/Y159.JPG,1,0.62
+archive/brain_tumor_dataset/yes_shaped/Y16.JPG,1,0.78
+archive/brain_tumor_dataset/yes_shaped/Y161.JPG,1,0.88
+archive/brain_tumor_dataset/yes_shaped/Y166.JPG,1,0.7
+archive/brain_tumor_dataset/yes_shaped/Y169.jpg,1,0.88
+archive/brain_tumor_dataset/yes_shaped/Y242.JPG,1,0.84
+archive/brain_tumor_dataset/yes_shaped/Y249.JPG,1,0.96
+archive/brain_tumor_dataset/yes_shaped/Y25.jpg,1,0.68
+archive/brain_tumor_dataset/yes_shaped/Y31.jpg,1,0.54
+archive/brain_tumor_dataset/yes_shaped/Y32.jpg,1,0.92
+archive/brain_tumor_dataset/yes_shaped/Y53.jpg,1,0.66
+archive/brain_tumor_dataset/yes_shaped/Y56.jpg,1,0.78
+archive/brain_tumor_dataset/yes_shaped/Y62.jpg,1,0.54
+archive/brain_tumor_dataset/yes_shaped/Y69.jpg,1,0.68
+archive/brain_tumor_dataset/yes_shaped/Y74.jpg,1,0.94
+archive/brain_tumor_dataset/yes_shaped/Y76.jpg,1,0.72
+archive/brain_tumor_dataset/yes_shaped/Y92.jpg,1,0.72

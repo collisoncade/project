@@ -1,0 +1,71 @@
+{
+  "manifest_version": "rf_cnn_v2_2026-12-08",
+  "manifest_path": "random_forest_results/dataset_splits_v2.csv",
+  "manifest_sha256": "855ebee039c7482bee1dd0f0de39776625b02d405797209f7b4b38d5c187772d",
+  "archived_manifest_sha256": "9b94d90457a9ae68e12fa7a0e8e566943ef12b1c9eed9a946b572cb07b59fb2a",
+  "confirmed_edges_path": "random_forest_results/duplicate_audit/confirmed_edges_v2.csv",
+  "confirmed_edges_sha256": "21d63a99ba530119a43fd7ecfe62a24195f5992700a614759481cb56c1bd4370",
+  "source_image_count": 246,
+  "confirmed_edge_count": 61,
+  "confirmed_component_count": 199,
+  "multi_image_component_count": 36,
+  "confirmed_groups_path": "random_forest_results/duplicate_audit/confirmed_groups_v2.csv",
+  "moved": [
+    {
+      "path": "archive/brain_tumor_dataset/yes_shaped/Y112.JPG",
+      "label": 1,
+      "from": "validation",
+      "to": "train"
+    },
+    {
+      "path": "archive/brain_tumor_dataset/yes_shaped/Y161.JPG",
+      "label": 1,
+      "from": "validation",
+      "to": "train"
+    },
+    {
+      "path": "archive/brain_tumor_dataset/yes_shaped/Y50.JPG",
+      "label": 1,
+      "from": "test",
+      "to": "train"
+    },
+    {
+      "path": "archive/brain_tumor_dataset/yes_shaped/Y61.jpg",
+      "label": 1,
+      "from": "test",
+      "to": "train"
+    },
+    {
+      "path": "archive/brain_tumor_dataset/yes_shaped/Y65.JPG",
+      "label": 1,
+      "from": "test",
+      "to": "train"
+    },
+    {
+      "path": "archive/brain_tumor_dataset/yes_shaped/Y74.jpg",
+      "label": 1,
+      "from": "validation",
+      "to": "train"
+    }
+  ],
+  "summary": {
+    "train": {
+      "total": 173,
+      "tumor": 105,
+      "no_tumor": 68
+    },
+    "validation": {
+      "total": 34,
+      "tumor": 21,
+      "no_tumor": 13
+    },
+    "test": {
+      "total": 39,
+      "tumor": 24,
+      "no_tumor": 15
+    },
+    "duplicate_extra_images": 16
+  },
+  "repair_rule": "fewest moved images per transitive component; ties train, validation, test",
+  "patient_identifiers": "unavailable"
+}

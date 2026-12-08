@@ -1,0 +1,18 @@
+{
+  "train": {
+    "total": 167,
+    "tumor": 99,
+    "no_tumor": 68
+  },
+  "validation": {
+    "total": 37,
+    "tumor": 24,
+    "no_tumor": 13
+  },
+  "test": {
+    "total": 42,
+    "tumor": 27,
+    "no_tumor": 15
+  },
+  "duplicate_extra_images": 16
+}
