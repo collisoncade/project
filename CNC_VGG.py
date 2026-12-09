@@ -19,6 +19,7 @@ class CNC_VGG(nn.Module):
         self.drop = args['drop']
         self.batch = args['batch']
         self.features_out = {
+            32: 512,
             64: 2048,
             128: 8192,
             240: 25088

@@ -7,7 +7,10 @@ from torchvision import datasets, transforms
 
 mps = torch.device("mps")
 
-def load_data(X:int , batch: int):
+def load_data(X:int , batch: int, seed: int=42):
+    torch.manual_seed(seed)
+    torch.cuda.manual_seed_all(seed)
+    
     transform = transforms.Compose([
         transforms.Grayscale(num_output_channels=1),
         transforms.Resize((X, X)),
@@ -44,34 +47,51 @@ def load_data(X:int , batch: int):
     
     return trainloader, testloader
 
-def train(net, trainloader, lr, num_epochs=2):
-        criterion = nn.CrossEntropyLoss()
-        optimizer = optim.SGD(net.parameters(), lr=lr, momentum=0.9)
-        for epoch in range(num_epochs):
-            net.train()
-            running_loss, n_batches, total, correct = 0.0, 0, 0, 0
-            for images, labels in tqdm(trainloader, desc='Epoch ' + str(epoch), unit='b'):
-                images = images.to(mps)
-                labels = labels.to(mps)
-                optimizer.zero_grad()
-                outputs = net(images)
-                loss = criterion(outputs, labels)
-                loss.backward()
-                optimizer.step()
-                
-def validate():
-    ...
+def train(net, trainloader, lr, num_epochs=2, device="mps"):
+    device = torch.device(device)
+    net = net.to(device)
+    
+    criterion = nn.CrossEntropyLoss()
+    optimizer = optim.SGD(net.parameters(), lr=lr, momentum=0.9)
+    
+    for epoch in range(num_epochs):
+        net.train()
+        total, correct = 0, 0
         
-def test(net, testloader):
-    correct = 0
-    total = 0
-    with torch.no_grad():
-        net.eval()
-        for images, labels in tqdm(testloader, desc='Test', unit='b'):
-            images = images.to(mps)
-            labels = labels.to(mps)
+        # for images, labels in tqdm(trainloader, desc='Epoch ' + str(epoch), unit='b'):
+        for images, labels in trainloader:
+            images = images.to(device)
+            labels = labels.to(device)
+            
+            optimizer.zero_grad()
             outputs = net(images)
-            _, predicted = torch.max(outputs.data, 1)
+            
+            _, predicted = torch.max(outputs, 1)
+            
+            total += labels.size(0)
+            correct += (predicted == labels).sum().item()
+            
+            loss = criterion(outputs, labels)
+            loss.backward()
+            optimizer.step()
+                
+    return (100 * correct) / total
+        
+def test(net, testloader, device="mps"):
+    device = torch.device(device)
+    net = net.to(device)
+    net.eval()
+    
+    correct, total = 0, 0
+    with torch.no_grad():
+        # for images, labels in tqdm(testloader, desc='Test', unit='b'):
+        for images, labels in testloader:
+            images = images.to(device)
+            labels = labels.to(device)
+            
+            outputs = net(images)
+            _, predicted = torch.max(outputs, 1)
+            
             total += labels.size(0)
             correct += (predicted == labels).sum().item()
             
