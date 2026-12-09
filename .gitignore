@@ -1,7 +1,11 @@
 .proj_env
 proj_env/
-__pycache__/
 *.pyc
 archive/
 brain_tumor_dataset/
 # MRIDataset/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+random_forest_results/features_cache.npz
+random_forest_results/features_smoke.npz

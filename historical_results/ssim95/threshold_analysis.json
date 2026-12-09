@@ -1,0 +1,69 @@
+{
+  "selection_data": "validation only",
+  "feature_groups": [
+    "lbp"
+  ],
+  "candidate_count": 28,
+  "selected": {
+    "default_0.5": {
+      "threshold": 0.5,
+      "accuracy": 0.8108108108108109,
+      "precision": 0.7741935483870968,
+      "recall": 1.0,
+      "specificity": 0.46153846153846156,
+      "f1": 0.8727272727272727,
+      "balanced_accuracy": 0.7307692307692308,
+      "roc_auc": 0.7131410256410257,
+      "tn": 6,
+      "fp": 7,
+      "fn": 0,
+      "tp": 24
+    },
+    "validation_f1_optimum": {
+      "threshold": 0.5,
+      "accuracy": 0.8108108108108109,
+      "precision": 0.7741935483870968,
+      "recall": 1.0,
+      "specificity": 0.46153846153846156,
+      "f1": 0.8727272727272727,
+      "balanced_accuracy": 0.7307692307692308,
+      "roc_auc": 0.7131410256410257,
+      "tn": 6,
+      "fp": 7,
+      "fn": 0,
+      "tp": 24
+    },
+    "validation_balanced_accuracy_optimum": {
+      "threshold": 0.5,
+      "accuracy": 0.8108108108108109,
+      "precision": 0.7741935483870968,
+      "recall": 1.0,
+      "specificity": 0.46153846153846156,
+      "f1": 0.8727272727272727,
+      "balanced_accuracy": 0.7307692307692308,
+      "roc_auc": 0.7131410256410257,
+      "tn": 6,
+      "fp": 7,
+      "fn": 0,
+      "tp": 24
+    }
+  },
+  "probability_summary": {
+    "-1": {
+      "n": 13,
+      "mean": 0.5353846153846153,
+      "median": 0.64,
+      "min": 0.0,
+      "max": 0.9,
+      "at_least_0.5": 7
+    },
+    "1": {
+      "n": 24,
+      "mean": 0.7525000000000001,
+      "median": 0.74,
+      "min": 0.52,
+      "max": 0.96,
+      "at_least_0.5": 24
+    }
+  }
+}
