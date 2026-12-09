@@ -1,0 +1,146 @@
+Increasing Epochs
+{'X':128, 'drop':0.3, 'batch':32, 'lr':0.001, 'num_epochs':1}
+    Time: 1:46
+    Train %: 83.39%
+    Test %: 90.89%
+{'X':128, 'drop':0.3, 'batch':32, 'lr':0.001, 'num_epochs':2}
+    Time: 3:25
+    Train %: 92.23
+    Time %: 92.32
+{'X':128, 'drop':0.3, 'batch':32, 'lr':0.001, 'num_epochs':3}
+    Time: 5:04
+    Train %: 93.93%
+    Time %: 95.18%
+{'X':128, 'drop':0.3, 'batch':32, 'lr':0.001, 'num_epochs':4}
+    Time: 6:43
+    Train %: 95.36%
+    Test %: 93.39%
+{'X':128, 'drop':0.3, 'batch':32, 'lr':0.001, 'num_epochs':5}
+    Time: 8:27
+    Train %: 96.65%
+    Test %: 95.18%
+{'X':128, 'drop':0.3, 'batch':32, 'lr':0.001, 'num_epochs':6}
+    Time: 10:07
+    Train %: 98.08%
+    Time %: 96.07%
+{'X':128, 'drop':0.3, 'batch':32, 'lr':0.001, 'num_epochs':7}
+    Time: 11:49
+    Train %: 98.39%
+    Test: 96.61%
+{'X':128, 'drop':0.3, 'batch':32, 'lr':0.001, 'num_epochs':8}
+    Time: 13:34
+    Train %: 98.43%
+    Test %: 96.79%
+{'X':128, 'drop':0.3, 'batch':32, 'lr':0.001, 'num_epochs':9}
+    Time: 15:11
+    Train %: 99.59%
+    Test %: 96.79%
+{'X':128, 'drop':0.3, 'batch':32, 'lr':0.001, 'num_epochs':10}
+    Time: 16:58
+    Train %:99.78
+    Test %: 96.43
+{'X':128, 'drop':0.3, 'batch':32, 'lr':0.001, 'num_epochs':11}
+    Time: 18:23
+    Train %: 99.87%
+    Test %: 96.25%
+
+Epochs around optimal
+>{'X':64, 'drop':0.3, 'batch':32, 'lr':0.001, 'num_epochs':10}<
+    Time: 4:41
+    Train %: 100%
+    Test %: 96.61%
+{'X':64, 'drop':0.3, 'batch':32, 'lr':0.001, 'num_epochs':9}
+    Time: 4:11
+    Train %: 99.82%
+    Test %: 96.25%
+{'X':64, 'drop':0.3, 'batch':32, 'lr':0.001, 'num_epochs':11}
+    Times: 5:07
+    Train: 99.73
+    Test: 94.46
+
+Subsampling
+{'X':240, 'drop':0.3, 'batch':32, 'lr':0.01, 'num_epochs':1}
+    When X = 240, Time: 6 min
+>{'X':64, 'drop':0.3, 'batch':32, 'lr':0.001, 'num_epochs':10}<
+    Time: 4:41
+    Train %: 100%
+    Test %: 96.61%
+{'X':32, 'drop':0.3, 'batch':32, 'lr':0.001, 'num_epochs':10}
+    Time: 2:12
+    Train: 98.66
+    Test: 93.57     { Maybe? increase lr}
+
+Increasing lr
+>{'X':64, 'drop':0.3, 'batch':32, 'lr':0.001, 'num_epochs':10}< 
+    Time: 4:41
+    Train %: 100%
+    Test %: 96.61%
+{'X':64, 'drop':0.3, 'batch':32, 'lr':0.002, 'num_epochs':10}
+    Time: 4:39
+    Train: 99.19%
+    Test: 97.32%
+{'X':64, 'drop':0.3, 'batch':32, 'lr':0.003, 'num_epochs':10}
+    Time: 4:38
+    Train: 99.02%
+    Test: 96.25%
+{'X':64, 'drop':0.3, 'batch':32, 'lr':0.0011, 'num_epochs':10}
+train_acc lr=0.001: 100.0
+test_acc lr=0.001: 96.60714285714286
+
+train_acc lr=0.0011: 99.86601161232693
+test_acc lr=0.0011: 97.5
+
+train_acc lr=0.0012: 99.5980348369808
+test_acc lr=0.0012: 97.32142857142857
+
+train_acc lr=0.0013: 99.19606967396159
+test_acc lr=0.0013: 97.32142857142857
+
+train_acc lr=0.0014: 98.39213934792318
+test_acc lr=0.0014: 96.78571428571429
+
+train_acc lr=0.0015: 98.74944171505136
+test_acc lr=0.0015: 97.14285714285714
+
+train_acc lr=0.0016: 98.4368021438142
+test_acc lr=0.0016: 95.0
+
+train_acc lr=0.0017: 99.15140687807057
+test_acc lr=0.0017: 94.46428571428571
+
+train_acc lr=0.0018: 98.57079053148728
+test_acc lr=0.0018: 95.71428571428571
+
+train_acc lr=0.0019: 98.88343010272443
+test_acc lr=0.0019: 96.07142857142857
+
+train_acc lr=0.002: 99.19606967396159
+test_acc lr=0.002: 97.32142857142857
+
+train_acc lr=0.0021: 99.95533720410897
+test_acc lr=0.0021: 96.60714285714286
+
+train_acc lr=0.0022: 98.8387673068334
+test_acc lr=0.0022: 97.14285714285714
+
+train_acc lr=0.0023: 99.15140687807057
+test_acc lr=0.0023: 97.32142857142857
+
+train_acc lr=0.0024: 98.39213934792318
+test_acc lr=0.0024: 97.5
+
+train_acc lr=0.0025: 99.33005806163466
+test_acc lr=0.0025: 97.14285714285714
+
+train_acc lr=0.0026: 98.8387673068334
+test_acc lr=0.0026: 95.17857142857143
+
+train_acc lr=0.0027: 99.73202322465386
+test_acc lr=0.0027: 96.60714285714286
+
+train_acc lr=0.0028: 98.03483698079499
+test_acc lr=0.0028: 96.78571428571429
+
+train_acc lr=0.0029: 97.8561857972309
+test_acc lr=0.0029: 95.89285714285714
+

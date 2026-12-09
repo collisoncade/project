@@ -1,3 +1,9 @@
+.proj_env
+proj_env/
+*.pyc
+archive/
+brain_tumor_dataset/
+# MRIDataset/
 __pycache__/
 .pytest_cache/
 *.py[cod]
